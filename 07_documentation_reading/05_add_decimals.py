@@ -1,6 +1,7 @@
 import os
 import sys
 
+
 sys.path.append(os.getcwd())
 
 from test_api.checks import run_test, format_err_msg
@@ -8,6 +9,7 @@ from test_api.checks import run_test, format_err_msg
 
 
 def add_decimals(fractions_to_add):
+    from decimal import Decimal
     """
     This function will take a list of decimals represented as strings and return the total of all of them added together. 
     There should be no rounding errors, and the result should be returned as a string.
@@ -26,7 +28,10 @@ def add_decimals(fractions_to_add):
     https://docs.python.org/3/library/decimal.html#module-decimal
     """
     
-    pass
+    total = Decimal(0)
+    for string in fractions_to_add:
+        total += Decimal(string)
+    return str(total)
 
 
 @run_test

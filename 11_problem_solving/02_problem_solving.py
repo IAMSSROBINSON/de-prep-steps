@@ -22,7 +22,22 @@ valid_triangles([[5, 4, 5]]) returns 1
 
 
 def valid_triangles(triangles):
-    pass
+    count = 0
+    if (len(triangles) == 0):
+        return count
+
+    else:
+        for triangle in triangles:
+            
+            a = triangle[0]
+            b = triangle[1]
+            c = triangle[2]
+            
+            if a + b > c and b + c > a and c + a > b:
+                count += 1
+
+    return count
+                
 
 
 @run_test
@@ -30,21 +45,21 @@ def test_valid_triangles_returns_0_when_passed_no_triangles():
     assert valid_triangles([]) == 0, format_err_msg(0, valid_triangles([]))
 
 
-@skip_test
+@run_test
 def test_valid_triangles_returns_0_when_passed_a_list_with_no_valid_triangles():
     assert valid_triangles([[5, 10, 25]]) == 0, format_err_msg(
         0, valid_triangles([[5, 10, 25]])
     )
 
 
-@skip_test
+@run_test
 def test_valid_triangles_returns_1_when_passed_a_list_with_a_single_valid_triangle():
     assert valid_triangles([[5, 4, 5]]) == 1, format_err_msg(
         1, valid_triangles([[5, 4, 5]])
     )
 
 
-@skip_test
+@run_test
 def test_valid_triangles_returns_2_when_passed_a_list_with_2_valid_and_1_invalid_triangle():
     assert (
         valid_triangles([[5, 10, 25], [5, 4, 5], [542, 586, 419]]) == 2
@@ -72,7 +87,21 @@ So if you could do that you'd really be saving them a lot of work. Thanks.
 
 
 def counter_spy(people):
-    pass
+    valid = ["s", "p", "y", "S", "P", "Y"]
+    not_spy = []
+
+    if len(people) <= 1:
+        return not_spy
+ 
+    for person in people:
+        if any(char in valid for char in person):
+            continue
+        else: 
+            not_spy.append(person.title())
+
+    not_spy.sort()
+    return not_spy
+            
 
 
 @run_test
@@ -82,7 +111,7 @@ def test_counter_spy_returns_an_empty_list_if_the_only_person_is_a_spy():
     )
 
 
-@skip_test
+@run_test
 def test_counter_spy_returns_a_list_with_all_spies_removed():
     assert counter_spy(["Simon", "Cat", "Kyle"]) == ["Cat"], format_err_msg(
         ["Cat"], counter_spy(["Simon", "Cat", "Kyle"])
@@ -98,7 +127,7 @@ def test_counter_spy_returns_a_list_with_all_spies_removed():
     )
 
 
-@skip_test
+@run_test
 def test_counter_spy_returns_a_list_with_names_in_alphabetical_order():
     assert counter_spy(["Simon", "Cat", "Kyle", "Danika", "Alex", "Chon"]) == [
         "Alex",
@@ -120,7 +149,27 @@ This function should return the time written in the 12-hour clock format
 
 
 def convert_time_string(sample_string):
-    pass
+    split = sample_string.split(":")
+    hours = int(split[0])
+    mins = split[1]
+    
+    if sample_string.startswith("00"):
+        hours = 12
+    elif hours < 10 and sample_string.startswith("0"):
+        hours = "0" + str(hours)
+    elif hours < 10:
+        hours = "0" + str(hours)
+    elif hours > 12:
+        hours = hours - 12
+        if hours < 10:
+            hours = "0" + str(hours)
+        
+    return f"{hours}:{mins}"
+        
+ 
+        
+
+
 
 
 @run_test
@@ -130,14 +179,14 @@ def test_convert_time_string_returns_the_string_unchanged_if_already_within_the_
     )
 
 
-@skip_test
+@run_test
 def test_convert_time_string_converts_an_afternoon_time_to_the_12_hour_format():
     assert convert_time_string("16:07") == "04:07", format_err_msg(
         "04:07", convert_time_string("16:07")
     )
 
 
-@skip_test
+@run_test
 def test_convert_time_string_converts_times_in_the_hour_after_midnight_to_the_12_hour_format():
     assert convert_time_string("00:56") == "12:56", format_err_msg(
         "12:56", convert_time_string("00:56")
@@ -161,7 +210,15 @@ get_palindromes(["pineapple", "pony", "racecar"]) returns ["racecar"]
 
 
 def get_palindromes(word_list):
-    pass
+    pals = []
+    for word in word_list:
+        reversed = ""
+        #hello
+        for i in range(len(word)):
+            reversed += word[len(word) - (i + 1)]
+        if reversed == word:
+            pals.append(word)
+    return pals
 
 
 @run_test
@@ -169,7 +226,7 @@ def test_get_palindromes_returns_empty_list_when_passed_empty_list():
     assert get_palindromes([]) == [], format_err_msg([], get_palindromes([]))
 
 
-@skip_test
+@run_test
 def test_get_palindromes_identifies_palindromes():
     assert get_palindromes(["racecar"]) == ["racecar"], format_err_msg(
         ["racecar"], get_palindromes(["racecar"])
@@ -182,7 +239,7 @@ def test_get_palindromes_identifies_palindromes():
     )
 
 
-@skip_test
+@run_test
 def test_get_palindromes_ignores_non_palindromes():
     assert get_palindromes(["racecar", "kayak", "tacocat"]) == [
         "racecar",
@@ -199,7 +256,7 @@ def test_get_palindromes_ignores_non_palindromes():
     )
 
 
-@skip_test
+@run_test
 def test_get_palindromes_returns_empty_list_when_passed_no_palindromes():
     assert (
         get_palindromes(["pineapple", "watermelon", "pony"]) == []

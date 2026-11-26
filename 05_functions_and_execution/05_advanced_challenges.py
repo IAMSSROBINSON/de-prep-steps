@@ -20,7 +20,23 @@ from test_api.checks import run_test, skip_test, format_err_msg
 
 
 def find_total_of_multiples(limit):
-    pass
+    if limit < 0:
+        return 0
+    
+    sum = 0
+    
+    for i in range(limit):
+        if i % 5 == 0 and i % 3 == 0:
+            sum += i
+            continue
+        elif i % 5 == 0:
+            sum += i
+            continue
+        elif i % 3 == 0:
+            sum += i
+            continue
+    return sum
+        
 
 
 @run_test
@@ -74,11 +90,14 @@ def test_find_total_of_multiples():
 # count_printer_errors(control) should return "8/22"
 
 
-def count_printer_errors():
-    pass
+def count_printer_errors(string):
+    import re
+    length = len(string)
+    found = re.findall("[n-z]", string)
+    return f"{len(found)}/{length}"
 
 
-@skip_test
+@run_test
 def test_count_printer_errors():
     # countPrinterErrors() should return zero for an empty control string
     assert count_printer_errors("") == "0/0", format_err_msg(
@@ -112,10 +131,33 @@ def test_count_printer_errors():
 
 
 def get_ordinal_suffix(num):
-    pass
+    import re
+    to_string = str(num)
+    
+    if num == 11 or num == 12 or num == 13 or num == 14 or num == 15 or num == 16 or num == 17 or num == 18 or num == 19:
+        return "th"
+    if to_string.endswith("1"):
+        return "st"
+    elif to_string.endswith("2"):
+        return "nd"
+    elif to_string.endswith("3"):
+        return "rd"
+    elif to_string.endswith("4") or to_string.endswith("5") or to_string.endswith("6") or to_string.endswith("7") or to_string.endswith("8") or to_string.endswith("9"):
+            return "th"
+    elif num % 10 == 0:
+            return "th"
+
+"""
+If the number ends in 1, the suffix is –st.
+If the number ends in 2, the suffix is –nd.
+If the number ends in 3, the suffix is –rd.
+If the number ends in 4-9, the suffix is –th.
+If the number is a multiple of 10, the suffix is –th.
+The numbers 11-19 also use the suffix –th. 
+"""
 
 
-@skip_test
+@run_test
 def test_get_ordinal_suffix():
     # get_ordinal_suffix() returns 'st' when given 1
     assert get_ordinal_suffix(1) == "st", format_err_msg("st", get_ordinal_suffix(1))
@@ -162,10 +204,21 @@ def test_get_ordinal_suffix():
 # This function should take a string as its argument and
 # return True if each character appears only once and False otherwise
 def contains_no_repeats(str):
-    pass
+    dictionary = {}
+    for char in str:
+        if char in dictionary:
+            dictionary[char] += 1
+        else:
+            dictionary[char] = 1
+    value_count = 0
+    for key in dictionary:
+        if dictionary[key] == 1:
+            value_count += 1
+            
+    return True if len(str) == value_count else False
 
 
-@skip_test
+@run_test
 def test_contains_no_repeats():
     # contains_no_repeats() returns True for an empty string
     assert contains_no_repeats("") is True, format_err_msg(True, "")
@@ -190,7 +243,7 @@ def test_contains_no_repeats():
 
 # ---------------------------------------------------------------------------
 
-# When users are signing up for our service we ask them pick a username.
+# When users are signing up for our service we ask them to pick a username.
 # Each person's username must be unique and we will write a function to check
 #  if their usernames have already been taken or not
 
@@ -201,10 +254,16 @@ def test_contains_no_repeats():
 
 
 def check_usernames_available(usernames, *names):
-    pass
+    available = []
+    for name in names:
+        if not name in usernames:
+            available.append(name)
+        else:
+            continue
+    return True if len(available) == len(names) else False
 
 
-@skip_test
+@run_test
 def test_check_usernames_available():
     # check_usernames_available returns True for a single available username
     assert check_usernames_available(["Roy", "Moss"], "Jen") is True, format_err_msg(
