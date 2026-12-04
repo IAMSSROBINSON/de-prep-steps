@@ -30,7 +30,7 @@ def exclude_words(text):
     - "I study at Northcoders." should be "I study at Northcoders."
     - "IBM hired a lot of coders." should be "IBM hired a lot of ."
     """
-    pass
+    return " ".join(re.sub(re.compile(r'\bnorth\b|\bcoders\b', re.IGNORECASE), "", text).split())
 
 
 @run_test

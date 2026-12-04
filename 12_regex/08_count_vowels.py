@@ -19,7 +19,7 @@ def count_vowels(text):
     This function should take a string as an argument, and return a count
     representing the number of vowels it contains
     """
-    pass
+    return len(re.compile(r'[aeiou]', re.IGNORECASE).findall(text))
 
 
 @run_test

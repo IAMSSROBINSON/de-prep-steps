@@ -23,7 +23,9 @@ def sum_nums(text):
 
     If there are no numbers, you should return 0
     """
-    pass
+    
+    return sum(map(int, re.compile(r'[0-9]+').findall(text)))
+   
 
 
 @run_test
